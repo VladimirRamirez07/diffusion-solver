@@ -12,7 +12,7 @@ through a pull request.
       stability guard, with tests.
 - [ ] Phase 3 - Solver: run many steps applying boundary conditions, reaching a
       steady state (Dirichlet) or conserving total mass (Neumann).
-- [ ] Phase 4 - Visualization: heatmaps over time and an animation of the diffusion.
+- [x] Phase 4 - Visualization: heatmaps over time and an animation of the diffusion.
 - [ ] Phase 5 - Performance: sequential (Python loops) vs vectorized NumPy
       stencil, with a benchmark.
 - [ ] Phase 6 - Polish: CLI, reproducible runs, documentation and a README gallery.

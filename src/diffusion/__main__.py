@@ -1,15 +1,6 @@
-"""Entry point: a placeholder until the solver CLI is built."""
+"""Entry point: delegate to the command-line interface."""
 
-from diffusion.constants import DEFAULT_DIFFUSIVITY, max_stable_dt
-
-
-def main() -> None:
-    dt = max_stable_dt(DEFAULT_DIFFUSIVITY, 1.0)
-    print(
-        "2D diffusion solver (explicit finite differences). "
-        f"Default D = {DEFAULT_DIFFUSIVITY}, max stable dt on a unit grid = {dt}."
-    )
-
+from diffusion.cli import main
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

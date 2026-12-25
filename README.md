@@ -46,6 +46,20 @@ Two boundary conditions are supported:
 
     pip install -e ".[dev]"
 
+## Command line
+
+Run a simulation and write figures straight from the terminal:
+
+    python -m diffusion --size 101 --steps 1500 --boundary neumann \
+        --output run.png --animate run.gif
+
+    python -m diffusion --boundary dirichlet --boundary-value 0 --initial hot-center
+
+Key options: `--size`, `--steps`, `--dt`, `--diffusivity`, `--boundary`
+(`neumann` or `dirichlet`), `--boundary-value`, `--initial`
+(`hot-center`, `point-source`, `uniform`), `--fraction`, `--frames`, `--output`,
+`--animate`. See `python -m diffusion --help` for the full list.
+
 ## Usage from Python
 
     from diffusion.field import Field
@@ -87,6 +101,19 @@ while NumPy keeps the per-step overhead nearly flat.
     pytest                  # run the test suite
     ruff check .            # lint
     ruff format .           # format
+
+## Project structure
+
+    src/diffusion/
+      constants.py    stability limit of the explicit scheme
+      field.py        the scalar field and its initial conditions
+      boundaries.py   Dirichlet and Neumann boundary conditions
+      stepper.py      the vectorized FTCS step and Laplacian
+      sequential.py   a plain-Python reference step
+      solver.py       running many steps with boundaries and snapshots
+      plots.py        heatmaps and animation
+      benchmark.py    sequential vs vectorized timing
+      cli.py          the command-line interface
 
 ## Roadmap
 
